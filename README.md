@@ -50,7 +50,7 @@ Aprox Protocol allows users to deposit ETH and later withdraw it to a different 
 
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/critfinds/ZK-AproxMixer-Smart-contracts.git
 cd foundry
 
 # Install dependencies
