@@ -38,7 +38,9 @@ contract VerifierTest is Test {
     }
 
     function test_Deployment_Verifier_Groth16Verifier_Link() public {
-        assertEq(address(verifier.groth16Verifier()), address(mockGroth16Verifier), "Groth16Verifier not linked correctly");
+        assertEq(
+            address(verifier.groth16Verifier()), address(mockGroth16Verifier), "Groth16Verifier not linked correctly"
+        );
     }
 
     function testRevert_VerifyProof_InvalidLength() public {

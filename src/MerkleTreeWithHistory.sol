@@ -72,7 +72,7 @@ contract MerkleTreeWithHistory {
      */
     function _insert(bytes32 _leaf) internal {
         uint256 leaf = uint256(_leaf);
-        require(_nextIndex < uint32(2)**treeDepth, "Tree is full");
+        require(_nextIndex < uint32(2) ** treeDepth, "Tree is full");
 
         uint32 currentIndex = _nextIndex;
         uint256 currentHash = leaf;

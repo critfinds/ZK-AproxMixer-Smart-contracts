@@ -71,7 +71,7 @@ contract MixerTest is Test {
 
     function test_Deposit() public {
         bytes32 commitment = bytes32(uint256(123)); // Example commitment
-        
+
         vm.expectEmit(true, true, true, true);
         emit Mixer.Deposit(commitment, 0, block.timestamp);
 

@@ -56,12 +56,7 @@ contract DeployScript is Script {
         console2.log("Tree depth:", treeDepth);
 
         // STEP 5: Deploy Mixer (the main contract)
-        Mixer mixer = new Mixer(
-            address(verifier),
-            denomination,
-            treeDepth,
-            poseidonAddress
-        );
+        Mixer mixer = new Mixer(address(verifier), denomination, treeDepth, poseidonAddress);
 
         console2.log("\n=== DEPLOYMENT SUCCESSFUL ===");
         console2.log("Mixer deployed at:", address(mixer));
@@ -69,17 +64,33 @@ contract DeployScript is Script {
         vm.stopBroadcast();
 
         // Save deployment data to JSON file
-        string memory deploymentData = string(abi.encodePacked(
-            "{\n",
-            '  "network": "', vm.toString(block.chainid), '",\n',
-            '  "Mixer": "', vm.toString(address(mixer)), '",\n',
-            '  "Verifier": "', vm.toString(address(verifier)), '",\n',
-            '  "Groth16Verifier": "', vm.toString(address(groth16Verifier)), '",\n',
-            '  "Poseidon": "', vm.toString(poseidonAddress), '",\n',
-            '  "denomination": "', vm.toString(denomination), '",\n',
-            '  "treeDepth": ', vm.toString(treeDepth), '\n',
-            "}"
-        ));
+        string memory deploymentData = string(
+            abi.encodePacked(
+                "{\n",
+                '  "network": "',
+                vm.toString(block.chainid),
+                '",\n',
+                '  "Mixer": "',
+                vm.toString(address(mixer)),
+                '",\n',
+                '  "Verifier": "',
+                vm.toString(address(verifier)),
+                '",\n',
+                '  "Groth16Verifier": "',
+                vm.toString(address(groth16Verifier)),
+                '",\n',
+                '  "Poseidon": "',
+                vm.toString(poseidonAddress),
+                '",\n',
+                '  "denomination": "',
+                vm.toString(denomination),
+                '",\n',
+                '  "treeDepth": ',
+                vm.toString(treeDepth),
+                "\n",
+                "}"
+            )
+        );
 
         string memory filename = string(abi.encodePacked("deployments/", vm.toString(block.chainid), ".json"));
         vm.writeJson(deploymentData, filename);

@@ -50,7 +50,7 @@ library PoseidonT3 {
      */
     function permute(uint256[3] memory state) private pure returns (uint256[3] memory) {
         // Poseidon parameters for T=3
-        uint256 nRoundsF = 8;  // Full rounds: 4 + 4
+        uint256 nRoundsF = 8; // Full rounds: 4 + 4
         uint256 nRoundsP = 57; // Partial rounds
 
         uint256 r = 0;
@@ -137,29 +137,11 @@ library PoseidonT3 {
         uint256[3] memory out;
 
         // MDS matrix for T=3 (from circomlibjs)
-        out[0] = addmod(
-            addmod(
-                mulmod(state[0], 2, P),
-                mulmod(state[1], 1, P), P
-            ),
-            mulmod(state[2], 1, P), P
-        );
+        out[0] = addmod(addmod(mulmod(state[0], 2, P), mulmod(state[1], 1, P), P), mulmod(state[2], 1, P), P);
 
-        out[1] = addmod(
-            addmod(
-                mulmod(state[0], 1, P),
-                mulmod(state[1], 1, P), P
-            ),
-            mulmod(state[2], 1, P), P
-        );
+        out[1] = addmod(addmod(mulmod(state[0], 1, P), mulmod(state[1], 1, P), P), mulmod(state[2], 1, P), P);
 
-        out[2] = addmod(
-            addmod(
-                mulmod(state[0], 1, P),
-                mulmod(state[1], 2, P), P
-            ),
-            mulmod(state[2], 1, P), P
-        );
+        out[2] = addmod(addmod(mulmod(state[0], 1, P), mulmod(state[1], 2, P), P), mulmod(state[2], 1, P), P);
 
         return out;
     }

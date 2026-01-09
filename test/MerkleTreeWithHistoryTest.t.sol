@@ -6,8 +6,7 @@ import {MerkleTreeWithHistory} from "../src/MerkleTreeWithHistory.sol";
 import {MockPoseidon} from "./mocks/MockPoseidon.sol";
 
 contract TestMerkleTreeWithHistory is MerkleTreeWithHistory {
-    constructor(uint32 _treeDepth, address _poseidon)
-        MerkleTreeWithHistory(_treeDepth, _poseidon) {}
+    constructor(uint32 _treeDepth, address _poseidon) MerkleTreeWithHistory(_treeDepth, _poseidon) {}
 
     function public_insert(bytes32 _leaf) public {
         _insert(_leaf);

@@ -45,12 +45,7 @@ contract Mixer is MerkleTreeWithHistory, Ownable, ReentrancyGuard, Pausable {
      * @param _treeDepth Merkle tree depth (20 = 1M leaves)
      * @param _poseidon Address of deployed Poseidon hash contract
      */
-    constructor(
-        address _verifier,
-        uint256 _denomination,
-        uint32 _treeDepth,
-        address _poseidon
-    )
+    constructor(address _verifier, uint256 _denomination, uint32 _treeDepth, address _poseidon)
         MerkleTreeWithHistory(_treeDepth, _poseidon)
         Ownable(msg.sender)
     {
@@ -101,12 +96,12 @@ contract Mixer is MerkleTreeWithHistory, Ownable, ReentrancyGuard, Pausable {
 
         // @dev INTERACTIONS: External calls LAST
         if (_fee > 0 && _relayer != address(0)) {
-            (bool successRelayer, ) = _relayer.call{value: _fee}("");
+            (bool successRelayer,) = _relayer.call{value: _fee}("");
             if (!successRelayer) revert TransferFailed();
         }
 
         uint256 recipientAmount = denomination - _fee;
-        (bool successRecipient, ) = _recipient.call{value: recipientAmount}("");
+        (bool successRecipient,) = _recipient.call{value: recipientAmount}("");
         if (!successRecipient) revert TransferFailed();
     }
 
